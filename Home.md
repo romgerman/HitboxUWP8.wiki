@@ -1,3 +1,26 @@
-Welcome to the HitboxUWP8 wiki!
+### How to login in client
+```cs
+HitBoxClient client = new HitBoxClient("key", "secret");
+client.LoggedIn += (s, e) =>
+{
+    if(e.State == LoginEventArgs.States.OK)
+        Debug.WriteLine("Logged in!");
+};
+client.Login();
+```
 
-Nanana
+### How to start viewing a specific channel
+```cs
+HitBoxLivestreamViewer viewer = client.CreateLivestreamViewer("channel");
+viewer.Watch();
+```
+
+### How to connect to chat
+```cs
+HitBoxChat chat = new HitBoxChat();
+chat.Connected += (s, e) =>
+{
+    chat.Login("channel");
+};
+chat.Connect();
+```
