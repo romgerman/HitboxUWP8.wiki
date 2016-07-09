@@ -17,7 +17,7 @@ viewer.Watch();
 
 ### How to connect to chat
 ```cs
-HitBoxChat chat = new HitBoxChat();
+HitBoxChat chat = client.CreateChat();
 chat.Connected += (s, e) =>
 {
     chat.Login("channel");
